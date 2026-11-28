@@ -43,6 +43,9 @@ import { cn } from "@/lib/utils"
 import { toast } from "sonner"
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
+const BRAND_IMAGE =
+  "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1400&q=85"
+
 const perks = [
   { icon: ShieldCheckIcon, text: "Role-based access control" },
   { icon: CheckCircleIcon, text: "Real-time kitchen sync" },
@@ -102,12 +105,20 @@ export default function SignupPage() {
   return (
     <div className="min-h-screen grid lg:grid-cols-2 bg-background">
       {/* ── LEFT — brand panel ───────────────────────────────────── */}
-      <div
-        className="hidden lg:flex flex-col justify-between p-14 relative overflow-hidden"
-        style={{
-          background: "linear-gradient(145deg, #0B3B36 0%, #062421 55%, #03100E 100%)",
-        }}
-      >
+      <div className="hidden lg:flex flex-col justify-between p-14 relative overflow-hidden bg-[#041816]">
+        <img
+          src={BRAND_IMAGE}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 size-full object-cover object-center opacity-55"
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(145deg, rgba(11, 59, 54, 0.76) 0%, rgba(4, 24, 22, 0.82) 55%, rgba(3, 16, 14, 0.92) 100%)",
+          }}
+        />
         <div
           className="absolute -top-40 -right-40 w-[560px] h-[560px] rounded-full opacity-[0.18] pointer-events-none"
           style={{ background: "radial-gradient(circle, #D9F7E0, transparent 70%)" }}
@@ -125,7 +136,7 @@ export default function SignupPage() {
           <div className="space-y-7">
             <Badge
               variant="outline"
-              className="gap-1.5 px-3 py-1.5 text-[11px] font-bold bg-white/10 border-white/20 text-white"
+              className="gap-1.5 px-3 py-1.5 text-[11px] font-bold bg-white/10 border-white/20 text-white backdrop-blur-sm"
             >
               <BoltIcon className="h-3 w-3 text-amber-200" />
               Join 500+ restaurants on Resto
@@ -135,10 +146,10 @@ export default function SignupPage() {
               <h2 className="text-white text-[2.5rem] font-bold leading-[1.1]">
                 Start running your
                 <br />
-                <span className="text-white/45">restaurant</span>{" "}
-                <em className="not-italic text-white/90">smarter.</em>
+                <span className="text-white/60">restaurant</span>{" "}
+                <em className="not-italic text-white/95">smarter.</em>
               </h2>
-              <p className="text-[15px] leading-relaxed max-w-[340px] text-white/60">
+              <p className="text-[15px] leading-relaxed max-w-[340px] text-white/75">
                 Set up your team, assign roles, and get every portal live
                 in under five minutes.
               </p>
@@ -149,24 +160,24 @@ export default function SignupPage() {
                 const Icon = p.icon
                 return (
                   <div key={p.text} className="flex items-center gap-3">
-                    <div className="size-8 rounded-xl flex items-center justify-center shrink-0 border border-white/15 bg-white/10 text-white/75">
+                    <div className="size-8 rounded-xl flex items-center justify-center shrink-0 border border-white/15 bg-white/10 text-white/85 backdrop-blur-sm">
                       <Icon className="size-4" />
                     </div>
-                    <p className="text-sm text-white/70">{p.text}</p>
+                    <p className="text-sm text-white/85">{p.text}</p>
                   </div>
                 )
               })}
             </div>
           </div>
 
-          <Card size="sm" className="bg-white/10 border-white/15 text-white shadow-none">
+          <Card size="sm" className="bg-white/10 border-white/15 text-white backdrop-blur-sm shadow-none">
             <CardContent className="flex items-start gap-3">
               <div className="size-9 rounded-full flex items-center justify-center shrink-0 mt-0.5 bg-emerald-500/25 text-emerald-400">
                 <CheckCircleIcon className="size-5" />
               </div>
               <div>
                 <p className="text-white text-sm font-semibold">Free to get started</p>
-                <p className="text-xs mt-0.5 leading-relaxed text-white/55">
+                <p className="text-xs mt-0.5 leading-relaxed text-white/75">
                   No credit card required. Full access to all portals during your 14-day trial.
                 </p>
               </div>

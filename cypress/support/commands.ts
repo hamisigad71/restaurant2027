@@ -85,7 +85,8 @@ Cypress.Commands.add("loginAs", (role: DemoRole) => {
 })
 
 Cypress.Commands.add("dismissWelcome", () => {
-  cy.contains(/Resto/i, { timeout: 25000 }).should("be.visible")
+  cy.get('[data-hydrated="true"]').should("exist")
+  cy.contains(/Resto/i).should("be.visible")
   cy.get("body").then(($body) => {
     if ($body.find("button:contains('Enjoy Experience')").length > 0) {
       cy.contains("button", "Enjoy Experience").click({ force: true })

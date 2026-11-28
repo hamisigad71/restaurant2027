@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
-import { AnimatePresence, motion } from "motion/react"
+import { motion } from "motion/react"
 import { FAST_TRANSITION } from "@/lib/motion"
 import {
   EyeIcon as Eye,
@@ -44,10 +44,13 @@ import { useAuth, type UserRole } from "@/lib/auth-context"
 import { cn } from "@/lib/utils"
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
+const BRAND_IMAGE =
+  "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400&q=85"
+
 const roleOptions = [
   { role: "admin" as UserRole, label: "Admin", description: "Full access", icon: "/system-administration.png" },
   { role: "manager" as UserRole, label: "Manager", description: "Ops & reports", icon: "/manager.png" },
-  { role: "waiter" as UserRole, label: "Staff", description: "Waiter & support", icon: "/staff.png" },
+  { role: "waiter" as UserRole, label: "Staff", description: "Floor & support", icon: "/staff.png" },
   { role: "kitchen" as UserRole, label: "Kitchen", description: "Preparation", icon: "/kitchen.png" },
 ]
 
@@ -121,8 +124,8 @@ export default function LoginPage() {
     setIsLoading(false)
   }
 
-  const handleQuickLogin = async (role: UserRole) => {
-    if (role === "waiter" && !showStaffPicker) {
+  const handleQuickLogin = async (role: UserRole, bypassStaffPicker = false) => {
+    if (role === "waiter" && !bypassStaffPicker && !showStaffPicker) {
       setShowStaffPicker(true)
       return
     }
@@ -136,12 +139,20 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen grid lg:grid-cols-[1.1fr_1fr] bg-background">
       {/* ── LEFT — brand panel ───────────────────────────────────── */}
-      <div
-        className="hidden lg:flex flex-col justify-between p-12 xl:p-16 relative overflow-hidden"
-        style={{
-          background: "linear-gradient(145deg, #0B3B36 0%, #041816 45%, #03100E 100%)",
-        }}
-      >
+      <div className="hidden lg:flex flex-col justify-between p-12 xl:p-16 relative overflow-hidden bg-[#041816]">
+        <img
+          src={BRAND_IMAGE}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 size-full object-cover object-center opacity-55"
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(145deg, rgba(11, 59, 54, 0.76) 0%, rgba(4, 24, 22, 0.82) 55%, rgba(3, 16, 14, 0.92) 100%)",
+          }}
+        />
         <div
           className="absolute -top-32 -right-32 w-[520px] h-[520px] rounded-full opacity-[0.15] pointer-events-none blur-3xl"
           style={{ background: "radial-gradient(circle, #D9F7E0, transparent 65%)" }}
@@ -306,142 +317,138 @@ export default function LoginPage() {
 
             <CardContent>
               <div className="min-h-[160px]">
-                <AnimatePresence mode="wait" initial={false}>
-                  {showStaffPicker ? (
-                    <motion.div
-                      key="staff-picker"
-                      initial={{ opacity: 0, x: 8 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -8 }}
-                      transition={FAST_TRANSITION}
-                      className="space-y-3"
-                    >
-                      <div className="flex items-center justify-between">
-                        <p className="text-xs font-semibold uppercase tracking-wide text-foreground">
-                          Select Staff Role
-                        </p>
+                {showStaffPicker ? (
+                  <motion.div
+                    key="staff-picker"
+                    initial={{ opacity: 0, x: 8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={FAST_TRANSITION}
+                    className="space-y-3"
+                  >
+                    <div className="flex items-center justify-between">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-foreground">
+                        Select Staff Role
+                      </p>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="xs"
+                        onClick={() => setShowStaffPicker(false)}
+                        className="gap-1"
+                      >
+                        <X className="size-3.5" />
+                        Back
+                      </Button>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      {STAFF_SUB_ROLES.map((sub) => (
                         <Button
+                          key={sub.id}
                           type="button"
-                          variant="ghost"
-                          size="xs"
-                          onClick={() => setShowStaffPicker(false)}
-                          className="gap-1"
+                          variant="outline"
+                          onClick={() => {
+                            setShowStaffPicker(false)
+                            handleQuickLogin(sub.id as UserRole, true)
+                          }}
+                          className="group h-auto flex-col items-stretch justify-between p-4 text-left hover:bg-accent"
                         >
-                          <X className="size-3.5" />
-                          Back
+                          <div className="flex items-center justify-between w-full">
+                            <div className="flex size-10 items-center justify-center rounded-xl border border-primary/15 bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                              <div
+                                className="size-5 bg-current"
+                                style={{
+                                  maskImage: `url(${sub.icon})`,
+                                  maskSize: "contain",
+                                  maskRepeat: "no-repeat",
+                                  maskPosition: "center",
+                                  WebkitMaskImage: `url(${sub.icon})`,
+                                  WebkitMaskSize: "contain",
+                                  WebkitMaskRepeat: "no-repeat",
+                                  WebkitMaskPosition: "center",
+                                }}
+                              />
+                            </div>
+                            <ChevronRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
+                          </div>
+
+                          <div className="mt-3 space-y-0.5 min-w-0 w-full">
+                            <p className="text-sm font-semibold text-foreground leading-snug truncate">
+                              {sub.label}
+                            </p>
+                            <p className="text-xs font-normal text-muted-foreground leading-snug truncate">
+                              {sub.desc}
+                            </p>
+                          </div>
                         </Button>
-                      </div>
-                      <div className="grid grid-cols-2 gap-3">
-                        {STAFF_SUB_ROLES.map((sub) => (
-                          <Button
-                            key={sub.id}
-                            type="button"
-                            variant="outline"
-                            onClick={() => {
-                              setShowStaffPicker(false)
-                              handleQuickLogin(sub.id as UserRole)
-                            }}
-                            className="group h-auto flex-col items-stretch justify-between p-4 text-left hover:bg-accent"
-                          >
-                            <div className="flex items-center justify-between w-full">
-                              <div className="flex size-10 items-center justify-center rounded-xl border border-primary/15 bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                      ))}
+                    </div>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="role-picker"
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={FAST_TRANSITION}
+                    className="grid grid-cols-2 gap-3"
+                  >
+                    {roleOptions.map((opt) => {
+                      const busy = loadingRole === opt.role
+                      return (
+                        <Button
+                          key={opt.role}
+                          type="button"
+                          variant={busy ? "secondary" : "outline"}
+                          onClick={() => handleQuickLogin(opt.role)}
+                          disabled={!!loadingRole}
+                          className={cn(
+                            "group h-auto flex-col items-stretch justify-between p-4 text-left",
+                            busy && "border-primary ring-2 ring-primary/20",
+                          )}
+                        >
+                          <div className="flex items-center justify-between w-full">
+                            <div
+                              className={cn(
+                                "flex size-10 items-center justify-center rounded-xl border shrink-0 transition-colors",
+                                busy
+                                  ? "bg-primary border-primary text-primary-foreground"
+                                  : "bg-primary/10 border-primary/15 text-primary group-hover:bg-primary group-hover:text-primary-foreground",
+                              )}
+                            >
+                              {busy ? (
+                                <Spinner className="size-4" />
+                              ) : (
                                 <div
                                   className="size-5 bg-current"
                                   style={{
-                                    maskImage: `url(${sub.icon})`,
+                                    maskImage: `url(${opt.icon})`,
                                     maskSize: "contain",
                                     maskRepeat: "no-repeat",
                                     maskPosition: "center",
-                                    WebkitMaskImage: `url(${sub.icon})`,
+                                    WebkitMaskImage: `url(${opt.icon})`,
                                     WebkitMaskSize: "contain",
                                     WebkitMaskRepeat: "no-repeat",
                                     WebkitMaskPosition: "center",
                                   }}
                                 />
-                              </div>
-                              <ChevronRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
+                              )}
                             </div>
 
-                            <div className="mt-3 space-y-0.5 min-w-0 w-full">
-                              <p className="text-sm font-semibold text-foreground leading-snug truncate">
-                                {sub.label}
-                              </p>
-                              <p className="text-xs font-normal text-muted-foreground leading-snug truncate">
-                                {sub.desc}
-                              </p>
-                            </div>
-                          </Button>
-                        ))}
-                      </div>
-                    </motion.div>
-                  ) : (
-                    <motion.div
-                      key="role-picker"
-                      initial={{ opacity: 0, x: -8 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: 8 }}
-                      transition={FAST_TRANSITION}
-                      className="grid grid-cols-2 gap-3"
-                    >
-                      {roleOptions.map((opt) => {
-                        const busy = loadingRole === opt.role
-                        return (
-                          <Button
-                            key={opt.role}
-                            type="button"
-                            variant={busy ? "secondary" : "outline"}
-                            onClick={() => handleQuickLogin(opt.role)}
-                            disabled={!!loadingRole}
-                            className={cn(
-                              "group h-auto flex-col items-stretch justify-between p-4 text-left",
-                              busy && "border-primary ring-2 ring-primary/20",
-                            )}
-                          >
-                            <div className="flex items-center justify-between w-full">
-                              <div
-                                className={cn(
-                                  "flex size-10 items-center justify-center rounded-xl border shrink-0 transition-colors",
-                                  busy
-                                    ? "bg-primary border-primary text-primary-foreground"
-                                    : "bg-primary/10 border-primary/15 text-primary group-hover:bg-primary group-hover:text-primary-foreground",
-                                )}
-                              >
-                                {busy ? (
-                                  <Spinner className="size-4" />
-                                ) : (
-                                  <div
-                                    className="size-5 bg-current"
-                                    style={{
-                                      maskImage: `url(${opt.icon})`,
-                                      maskSize: "contain",
-                                      maskRepeat: "no-repeat",
-                                      maskPosition: "center",
-                                      WebkitMaskImage: `url(${opt.icon})`,
-                                      WebkitMaskSize: "contain",
-                                      WebkitMaskRepeat: "no-repeat",
-                                      WebkitMaskPosition: "center",
-                                    }}
-                                  />
-                                )}
-                              </div>
+                            <ChevronRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
+                          </div>
 
-                              <ChevronRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
-                            </div>
-
-                            <div className="mt-3 space-y-0.5 min-w-0 w-full">
-                              <p className="text-sm font-semibold text-foreground leading-snug truncate">
-                                {opt.label}
-                              </p>
-                              <p className="text-xs font-normal text-muted-foreground leading-snug truncate">
-                                {opt.description}
-                              </p>
-                            </div>
-                          </Button>
-                        )
-                      })}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                          <div className="mt-3 space-y-0.5 min-w-0 w-full">
+                            <p className="text-sm font-semibold text-foreground leading-snug truncate">
+                              {opt.label}
+                            </p>
+                            <p className="text-xs font-normal text-muted-foreground leading-snug truncate">
+                              {opt.description}
+                            </p>
+                          </div>
+                        </Button>
+                      )
+                    })}
+                  </motion.div>
+                )}
               </div>
             </CardContent>
           </Card>

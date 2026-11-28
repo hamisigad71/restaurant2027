@@ -150,12 +150,14 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
   const [cartOpen, setCartOpen] = useState(false)
 
   const currentTableId = (tableId || "").replace(/^0+/, "")
+  const [hydrated, setHydrated] = useState(false)
   const [orderedItems, setOrderedItems] = useState<CartItem[]>([])
   const [showBillBanner, setShowBillBanner] = useState(false)
   const [orderConfirmed, setOrderConfirmed] = useState(false)
   const billTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
+    setHydrated(true)
     return MenuService.subscribe(setMenuItems)
   }, [])
 
@@ -281,7 +283,10 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
 
   return (
     <TooltipProvider>
-      <div className="flex flex-col min-h-screen pb-32 bg-background">
+      <div
+        data-hydrated={hydrated ? "true" : undefined}
+        className="flex flex-col min-h-screen pb-32 bg-background"
+      >
         <div className="relative h-72 sm:h-80 w-full overflow-hidden">
           <img
             src={HERO_IMAGE}
@@ -472,6 +477,7 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
                             {!inCart ? (
                               <Button
                                 size="xs"
+                                disabled={!hydrated}
                                 className="w-full gap-1.5"
                                 onClick={(e) => {
                                   e.stopPropagation()
@@ -624,6 +630,7 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
                       {!inCart ? (
                         <Button
                           size="xs"
+                          disabled={!hydrated}
                           className="w-full gap-1.5"
                           onClick={(e) => {
                             e.stopPropagation()

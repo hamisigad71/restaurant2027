@@ -6,6 +6,7 @@ import { AuthProvider } from "@/lib/auth-context"
 import { MotionProvider } from "@/lib/motion"
 import { GlassLoader } from "@/components/ui/glass-loader"
 import { MobileNav } from "@/components/layout/mobile-nav"
+import { PwaInstallPrompt } from "@/components/pwa/pwa-install-prompt"
 import "./globals.css"
 
 const quicksand = Quicksand({
@@ -37,6 +38,11 @@ export const metadata: Metadata = {
     shortcut: "/favicon-icon.png",
     apple: "/apple-icon.png",
   },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "TableTap",
+  },
 }
 
 export default function RootLayout({
@@ -52,6 +58,7 @@ export default function RootLayout({
             <GlassLoader />
             {children}
             <MobileNav rootLevel />
+            <PwaInstallPrompt />
             <Toaster position="top-right" richColors offset={20} mobileOffset={16} />
           </MotionProvider>
         </AuthProvider>
