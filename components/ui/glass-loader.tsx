@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { usePathname } from "next/navigation"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { EASE_OUT, FAST_TRANSITION } from "@/lib/motion"
@@ -33,24 +33,15 @@ export function GlassLoader({
 }: GlassLoaderProps) {
   const pathname = usePathname()
   const reduceMotion = useReducedMotion()
+  const reduceMotionRef = useRef(false)
+  reduceMotionRef.current = Boolean(reduceMotion)
   const isFirstLoad = useRef(true)
 
-  const [visible, setVisible] = useState(true)
+  const [visible, setVisible] = useState(false)
   const [step, setStep] = useState(0)
   const [isInitialCycle, setIsInitialCycle] = useState(true)
 
   const resolvedInitial = autoHideDuration ?? initialDuration
-
-  useLayoutEffect(() => {
-    if (visible) {
-      document.body.setAttribute("data-loading", "true")
-    } else {
-      document.body.removeAttribute("data-loading")
-    }
-    return () => {
-      document.body.removeAttribute("data-loading")
-    }
-  }, [visible])
 
   useEffect(() => {
     const first = isFirstLoad.current
@@ -60,7 +51,7 @@ export function GlassLoader({
     setVisible(true)
 
     const baseDuration = first ? resolvedInitial : routeDuration
-    const duration = reduceMotion ? Math.min(baseDuration, 250) : baseDuration
+    const duration = reduceMotionRef.current ? Math.min(baseDuration, 250) : baseDuration
 
     const stepInterval = first && duration > 400
       ? setInterval(() => {
@@ -71,14 +62,13 @@ export function GlassLoader({
     const hideTimer = setTimeout(() => {
       setStep(STATUS_MESSAGES.length - 1)
       setVisible(false)
-      document.body.removeAttribute("data-loading")
     }, duration)
 
     return () => {
       if (stepInterval) clearInterval(stepInterval)
       clearTimeout(hideTimer)
     }
-  }, [pathname, resolvedInitial, routeDuration, reduceMotion])
+  }, [pathname, resolvedInitial, routeDuration])
 
   const pct = STATUS_PERCENTS[step] ?? 100
   const statusText = isInitialCycle ? STATUS_MESSAGES[step] : "Loading view…"
@@ -97,7 +87,7 @@ export function GlassLoader({
           transition={{ duration: 0.22, ease: EASE_OUT }}
           className={cn(
             fullScreen ? "fixed inset-0" : "absolute inset-0",
-            "z-[9999] flex items-center justify-center overflow-hidden bg-background/95 backdrop-blur-xl",
+            "pointer-events-none select-none z-[9999] flex items-center justify-center overflow-hidden bg-background/95 backdrop-blur-xl",
             className,
           )}
         >

@@ -117,6 +117,13 @@ export default function WelcomePage() {
                   <Button asChild variant="outline" size="lg" className="h-11 px-6">
                     <Link href="/login">Sign In</Link>
                   </Button>
+
+                  <Button asChild variant="secondary" size="lg" className="h-11 px-5 gap-2">
+                    <Link href="/customer/qr-menu">
+                      <QrCodeIcon className="size-4" />
+                      <span>View QR Codes</span>
+                    </Link>
+                  </Button>
                 </div>
 
                 <div>
