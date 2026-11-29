@@ -78,7 +78,6 @@ import {
 } from "@/components/ui/dialog"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Textarea } from "@/components/ui/textarea"
-import { ScrollArea } from "@/components/ui/scroll-area"
 import {
   Tooltip,
   TooltipContent,
@@ -285,9 +284,9 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
     <TooltipProvider>
       <div
         data-hydrated={hydrated ? "true" : undefined}
-        className="flex flex-col min-h-screen pb-32 bg-background"
+        className="flex flex-col min-h-dvh overflow-x-clip pb-44 md:pb-28 bg-background"
       >
-        <div className="relative h-72 sm:h-80 w-full overflow-hidden">
+        <div className="relative h-52 sm:h-72 md:h-80 w-full overflow-hidden">
           <img
             src={HERO_IMAGE}
             alt="Restaurant ambiance"
@@ -295,29 +294,29 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 
-          <div className="absolute bottom-0 left-0 right-0 p-6 pb-7">
-            <div className="flex items-end justify-between max-w-7xl mx-auto">
-              <div>
-                <div className="flex items-center gap-3 mb-1.5">
-                  <div className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-md">
+          <div className="absolute bottom-0 left-0 right-0 p-4 pb-5 sm:p-6 sm:pb-7">
+            <div className="flex items-end justify-between gap-3 max-w-7xl mx-auto">
+              <div className="min-w-0">
+                <div className="flex items-center gap-2.5 sm:gap-3 mb-1">
+                  <div className="flex size-8 sm:size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-md shrink-0">
                     <UtensilsCrossed className="size-4" />
                   </div>
-                  <h1 className="text-3xl font-bold text-white uppercase">Resto</h1>
+                  <h1 className="text-2xl sm:text-3xl font-bold text-white uppercase truncate">Resto</h1>
                 </div>
-                <p className="text-xs text-white/75 uppercase font-medium flex items-center gap-2 pl-1">
-                  <span className="w-6 h-px bg-white/40 inline-block" />
-                  Experience Excellence
+                <p className="text-[11px] sm:text-xs text-white/75 uppercase font-medium flex items-center gap-2 pl-0.5 sm:pl-1">
+                  <span className="w-5 sm:w-6 h-px bg-white/40 inline-block shrink-0" />
+                  <span className="truncate">Experience Excellence</span>
                 </p>
               </div>
 
-              <div className="flex flex-col items-center justify-center px-4 py-2 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 text-center">
-                <span className="text-[10px] text-white/70 uppercase font-medium">Table</span>
-                <span className="text-2xl font-bold text-white leading-none mt-0.5">{tableId}</span>
+              <div className="flex flex-col items-center justify-center px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 text-center shrink-0">
+                <span className="text-[9px] sm:text-[10px] text-white/70 uppercase font-medium">Table</span>
+                <span className="text-xl sm:text-2xl font-bold text-white leading-none mt-0.5">{tableId}</span>
               </div>
             </div>
           </div>
 
-          <div className="absolute top-5 right-5 flex items-center gap-2">
+          <div className="absolute top-[max(1rem,env(safe-area-inset-top))] right-4 sm:top-5 sm:right-5 flex items-center gap-2">
             <Button
               variant="secondary"
               size="icon"
@@ -366,7 +365,7 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
           )}
         </AnimatePresence>
 
-        <div className="max-w-7xl mx-auto w-full px-4 mt-5 space-y-5 flex-1">
+        <div className="max-w-7xl mx-auto w-full min-w-0 px-3.5 sm:px-4 mt-4 sm:mt-5 space-y-4 sm:space-y-5 flex-1">
           <InputGroup className="bg-card h-11">
             <InputGroupAddon>
               <Search />
@@ -389,9 +388,9 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
             )}
           </InputGroup>
 
-          <ScrollArea className="w-full">
+          <div className="-mx-3.5 px-3.5 sm:mx-0 sm:px-0 overflow-x-auto overscroll-x-contain [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <Tabs value={activeCategory} onValueChange={setActiveCategory}>
-              <TabsList>
+              <TabsList className="h-10">
                 {categories.map((cat) => {
                   const display = CATEGORY_DISPLAY[cat] || { label: cat, emoji: "🍽️" }
                   const isActive = activeCategory === cat
@@ -399,7 +398,7 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
                     <TabsTrigger
                       key={cat}
                       value={cat}
-                      className="relative gap-1.5 px-3 data-[state=active]:bg-transparent data-[state=active]:shadow-none"
+                      className="relative shrink-0 gap-1.5 px-3 text-xs sm:text-sm data-[state=active]:bg-transparent data-[state=active]:shadow-none"
                     >
                       {isActive && (
                         <motion.span
@@ -416,7 +415,7 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
                 })}
               </TabsList>
             </Tabs>
-          </ScrollArea>
+          </div>
 
           {activeCategory === "All" && !searchQuery && popularItems.length > 0 && (
             <div className="space-y-2.5">
@@ -434,7 +433,7 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
                     return (
                       <CarouselItem
                         key={`pick-${item.id}`}
-                        className="pl-3 basis-[72%] sm:basis-[44%] md:basis-[32%] lg:basis-[24%]"
+                        className="pl-3 basis-[78%] sm:basis-[44%] md:basis-[32%] lg:basis-[24%]"
                       >
                         <Card
                           size="sm"
@@ -449,8 +448,8 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
                               loading="lazy"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                            <div className="absolute bottom-2 left-3">
-                              <p className="text-white font-bold text-sm leading-none tabular-nums">
+                            <div className="absolute bottom-2 left-2.5">
+                              <p className="text-white font-bold text-xs sm:text-sm leading-none tabular-nums">
                                 <span className="text-[10px] font-medium text-white/75 mr-0.5 uppercase">
                                   KSh
                                 </span>
@@ -459,21 +458,21 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
                             </div>
                             <Badge
                               variant="secondary"
-                              className="absolute bottom-2 right-2 gap-1 bg-black/60 text-white border-0 text-[10px]"
+                              className="absolute bottom-2 right-2 gap-1 bg-black/60 text-white border-0 text-[10px] px-1.5 py-0.5"
                             >
                               <Star className="size-3 fill-yellow-400 text-yellow-400" />
                               {item.rating || 4.5}
                             </Badge>
                           </div>
-                          <CardHeader className="pt-2.5 pb-2">
+                          <CardHeader className="px-3 sm:px-4 pt-2.5 pb-2">
                             <CardTitle className="text-xs sm:text-sm leading-snug line-clamp-1">
                               {item.name}
                             </CardTitle>
                             <CardDescription className="text-[11px] line-clamp-1">
-                              {item.prepTime}
+                              {item.prepTime} min
                             </CardDescription>
                           </CardHeader>
-                          <CardFooter className="border-t pt-2 pb-2.5 mt-auto">
+                          <CardFooter className="border-t px-3 sm:px-4 pt-2 pb-2.5 mt-auto">
                             {!inCart ? (
                               <Button
                                 size="xs"
@@ -488,13 +487,35 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
                                 Add to Tray
                               </Button>
                             ) : (
-                              <Badge
-                                variant="outline"
-                                className="border-success/30 bg-success/10 text-success text-[10px] uppercase gap-1"
+                              <div
+                                className="flex items-center justify-between gap-1.5 w-full"
+                                onClick={(e) => e.stopPropagation()}
                               >
-                                <Check className="size-3" />
-                                In Tray ({inCart.quantity})
-                              </Badge>
+                                <Badge
+                                  variant="outline"
+                                  className="border-success/30 bg-success/10 text-success text-[10px] uppercase gap-1 px-1.5"
+                                >
+                                  <Check className="size-3" />
+                                  In Tray ({inCart.quantity})
+                                </Badge>
+                                <ButtonGroup>
+                                  <Button
+                                    variant="outline"
+                                    size="icon-xs"
+                                    aria-label={`Decrease ${item.name} quantity`}
+                                    onClick={() => updateQuantity(item.id, -1)}
+                                  >
+                                    <Minus className="size-3" />
+                                  </Button>
+                                  <Button
+                                    size="icon-xs"
+                                    aria-label={`Increase ${item.name} quantity`}
+                                    onClick={() => updateQuantity(item.id, 1)}
+                                  >
+                                    <Plus className="size-3" />
+                                  </Button>
+                                </ButtonGroup>
+                              </div>
                             )}
                           </CardFooter>
                         </Card>
@@ -506,14 +527,14 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
             </div>
           )}
 
-          <div className="flex items-center justify-between px-1 text-xs text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-between gap-1.5 px-1 text-xs text-muted-foreground">
             <p className="font-medium uppercase">
               {filteredItems.length} {filteredItems.length === 1 ? "dish" : "dishes"}
               {activeCategory !== "All" &&
                 ` · ${CATEGORY_DISPLAY[activeCategory]?.label || activeCategory}`}
             </p>
             {searchQuery && (
-              <p>
+              <p className="truncate max-w-full">
                 Showing results for &ldquo;
                 <span className="font-semibold text-primary">{searchQuery}</span>&rdquo;
               </p>
@@ -531,7 +552,7 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
               </EmptyHeader>
             </Empty>
           ) : (
-            <div className="grid gap-4 grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 pb-12">
+            <div className="grid gap-3 sm:gap-4 grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 pb-8">
               {filteredItems.map((item) => {
                 const inCart = cart.find((i) => i.id === item.id)
                 const qty = inCart?.quantity || 0
@@ -540,7 +561,7 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
                     key={item.id}
                     size="sm"
                     onClick={() => setSelectedItem(item)}
-                    className="group gap-0 py-0 overflow-hidden cursor-pointer transition-[border-color,box-shadow] duration-150 ease-(--ease-out) hover:shadow-md"
+                    className="group gap-0 py-0 overflow-hidden cursor-pointer transition-[border-color,box-shadow] duration-150 ease-(--ease-out) hover:shadow-md min-w-0"
                   >
                     <div className="relative aspect-[4/3] overflow-hidden shrink-0 bg-muted">
                       <img
@@ -551,16 +572,17 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
 
-                      <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 items-start">
+                      <div className="absolute top-2 left-2 flex flex-col gap-1 items-start">
                         {item.popular && (
-                          <Badge className="text-[10px] uppercase gap-1">
-                            <Crown className="size-3" />
-                            Chef&apos;s Pick
+                          <Badge className="text-[9px] sm:text-[10px] uppercase gap-1 px-1.5 py-0.5">
+                            <Crown className="size-2.5 sm:size-3" />
+                            <span className="hidden min-[380px]:inline">Chef&apos;s Pick</span>
+                            <span className="min-[380px]:hidden">Pick</span>
                           </Badge>
                         )}
                         {item.vegetarian && (
-                          <Badge variant="secondary" className="text-[10px] uppercase gap-1">
-                            <Leaf className="size-3" />
+                          <Badge variant="secondary" className="text-[9px] sm:text-[10px] uppercase gap-1 px-1.5 py-0.5">
+                            <Leaf className="size-2.5 sm:size-3" />
                             Veg
                           </Badge>
                         )}
@@ -568,14 +590,14 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
 
                       <Badge
                         variant="secondary"
-                        className="absolute top-2.5 right-2.5 text-[10px] uppercase"
+                        className="hidden sm:inline-flex absolute top-2.5 right-2.5 text-[10px] uppercase"
                       >
                         {item.category}
                       </Badge>
 
-                      <div className="absolute bottom-2.5 left-3">
-                        <p className="text-white font-bold text-sm leading-none tabular-nums drop-shadow">
-                          <span className="text-[10px] font-medium text-white/75 mr-0.5 uppercase">
+                      <div className="absolute bottom-2 left-2.5 sm:bottom-2.5 sm:left-3">
+                        <p className="text-white font-bold text-xs sm:text-sm leading-none tabular-nums drop-shadow">
+                          <span className="text-[9px] sm:text-[10px] font-medium text-white/75 mr-0.5 uppercase">
                             KSh
                           </span>
                           {item.price.toLocaleString()}
@@ -584,15 +606,15 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
 
                       <Badge
                         variant="secondary"
-                        className="absolute bottom-2.5 right-2.5 gap-1 bg-black/60 text-white border-0 text-[10px]"
+                        className="absolute bottom-2 right-2 sm:bottom-2.5 sm:right-2.5 gap-1 bg-black/60 text-white border-0 text-[9px] sm:text-[10px] px-1.5 py-0.5"
                       >
-                        <Star className="size-3 fill-yellow-400 text-yellow-400" />
+                        <Star className="size-2.5 sm:size-3 fill-yellow-400 text-yellow-400" />
                         {item.rating || 4.5}
                       </Badge>
 
                       {inCart && (
                         <div
-                          className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-black/25"
+                          className="hidden md:flex absolute inset-0 items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-black/25"
                           onClick={(e) => e.stopPropagation()}
                         >
                           <ButtonGroup className="bg-card rounded-full p-1 shadow-lg">
@@ -617,7 +639,7 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
                       )}
                     </div>
 
-                    <CardHeader className="pt-3 pb-1">
+                    <CardHeader className="px-2.5 sm:px-4 pt-2.5 sm:pt-3 pb-1">
                       <CardTitle className="text-xs sm:text-sm leading-snug line-clamp-2">
                         {item.name}
                       </CardTitle>
@@ -626,7 +648,7 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
                       </CardDescription>
                     </CardHeader>
 
-                    <CardFooter className="border-t pt-2.5 pb-3 mt-auto">
+                    <CardFooter className="border-t px-2.5 sm:px-4 pt-2 sm:pt-2.5 pb-2.5 sm:pb-3 mt-auto">
                       {!inCart ? (
                         <Button
                           size="xs"
@@ -641,21 +663,42 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
                           Add to Tray
                         </Button>
                       ) : (
-                        <div className="flex items-center justify-between w-full">
+                        <div
+                          className="flex items-center justify-between gap-1.5 w-full min-w-0"
+                          onClick={(e) => e.stopPropagation()}
+                        >
                           <Badge
                             variant="outline"
-                            className="border-success/30 bg-success/10 text-success text-[10px] uppercase gap-1"
+                            className="border-success/30 bg-success/10 text-success text-[10px] uppercase gap-1 px-1.5 shrink-0"
                           >
                             <Check className="size-3" />
                             In Tray
                           </Badge>
+                          <ButtonGroup className="md:hidden shrink-0">
+                            <Button
+                              variant="outline"
+                              size="icon-xs"
+                              aria-label={`Decrease ${item.name} quantity`}
+                              onClick={() => updateQuantity(item.id, -1)}
+                            >
+                              <Minus className="size-3" />
+                            </Button>
+                            <span className="inline-flex items-center justify-center w-5 text-[11px] font-bold tabular-nums border-y">
+                              {qty}
+                            </span>
+                            <Button
+                              size="icon-xs"
+                              aria-label={`Increase ${item.name} quantity`}
+                              onClick={() => updateQuantity(item.id, 1)}
+                            >
+                              <Plus className="size-3" />
+                            </Button>
+                          </ButtonGroup>
                           <Button
                             variant="link"
                             size="xs"
-                            onClick={(e) => {
-                              e.stopPropagation()
-                              setSelectedItem(item)
-                            }}
+                            className="hidden md:inline-flex"
+                            onClick={() => setSelectedItem(item)}
                           >
                             View Details
                           </Button>
@@ -675,9 +718,9 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
           onOpenChange={setCartOpen}
         >
           <DrawerContent className="w-full sm:max-w-[420px] p-0 flex flex-col max-h-[88dvh] md:max-h-dvh">
-            <DrawerHeader className="px-6 pt-4 md:pt-6 pb-4 border-b shrink-0 text-left">
+            <DrawerHeader className="px-4 sm:px-6 pt-3 sm:pt-4 md:pt-6 pb-3.5 border-b shrink-0 text-left">
               <div className="flex items-center gap-3">
-                <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary shrink-0">
                   <ShoppingCart className="size-4" />
                 </div>
                 <div>
@@ -689,9 +732,9 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
               </div>
             </DrawerHeader>
 
-            <ScrollArea className="flex-1 px-6 py-4 overscroll-contain">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-3 sm:py-4">
               {orderConfirmed ? (
-                <div className="flex flex-col items-center justify-center py-20 text-center gap-4">
+                <div className="flex flex-col items-center justify-center py-16 sm:py-20 text-center gap-4">
                   <motion.div
                     initial={{ scale: 0.85, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
@@ -718,7 +761,7 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
                   </EmptyHeader>
                 </Empty>
               ) : (
-                <div className="space-y-3">
+                <div className="space-y-2.5 sm:space-y-3">
                   <AnimatePresence mode="popLayout" initial={false}>
                     {cart.map((item) => (
                       <motion.div
@@ -730,8 +773,8 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
                         transition={FAST_TRANSITION}
                       >
                         <Card size="sm">
-                          <CardContent className="flex items-center gap-3">
-                            <div className="size-12 rounded-lg overflow-hidden shrink-0 border bg-muted">
+                          <CardContent className="flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4">
+                            <div className="size-11 sm:size-12 rounded-lg overflow-hidden shrink-0 border bg-muted">
                               <img
                                 src={getDishImage(item)}
                                 alt={item.name}
@@ -740,13 +783,13 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
                             </div>
 
                             <div className="flex-1 min-w-0">
-                              <p className="text-sm font-semibold truncate">{item.name}</p>
+                              <p className="text-xs sm:text-sm font-semibold truncate">{item.name}</p>
                               <p className="text-xs font-medium text-primary tabular-nums">
                                 KSh {(item.price * item.quantity).toLocaleString()}
                               </p>
                             </div>
 
-                            <ButtonGroup data-vaul-no-drag>
+                            <ButtonGroup data-vaul-no-drag className="shrink-0">
                               <Button
                                 variant="outline"
                                 size="icon-xs"
@@ -754,7 +797,7 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
                               >
                                 <Minus className="size-3" />
                               </Button>
-                              <span className="inline-flex items-center justify-center w-7 text-xs font-bold tabular-nums border-y">
+                              <span className="inline-flex items-center justify-center w-6 sm:w-7 text-xs font-bold tabular-nums border-y">
                                 {item.quantity}
                               </span>
                               <Button
@@ -769,7 +812,7 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
                               data-vaul-no-drag
                               variant="ghost"
                               size="icon-xs"
-                              className="text-muted-foreground hover:text-destructive"
+                              className="text-muted-foreground hover:text-destructive shrink-0"
                               onClick={() => removeFromCart(item.id)}
                             >
                               <X className="size-3.5" />
@@ -781,10 +824,10 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
                   </AnimatePresence>
                 </div>
               )}
-            </ScrollArea>
+            </div>
 
             {cart.length > 0 && !orderConfirmed && (
-              <DrawerFooter className="flex-col gap-3 px-6 py-5 border-t shrink-0">
+              <DrawerFooter className="flex-col gap-3 px-4 sm:px-6 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t shrink-0">
                 <div className="flex justify-between items-center px-4 py-3 rounded-xl bg-muted/50">
                   <span className="text-sm font-semibold">Total</span>
                   <span className="text-lg font-bold tabular-nums text-primary">
@@ -813,10 +856,10 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
             setItemNotes("")
           }}
         >
-          <DialogContent className="max-w-sm p-0 overflow-hidden">
+          <DialogContent className="w-[calc(100vw-2rem)] max-w-sm max-h-[90dvh] flex flex-col p-0 overflow-hidden">
             {selectedItem && (
               <>
-                <div className="relative h-56 overflow-hidden bg-muted">
+                <div className="relative h-44 sm:h-56 overflow-hidden bg-muted shrink-0">
                   <img
                     src={getDishImage(selectedItem)}
                     alt={selectedItem.name}
@@ -840,18 +883,18 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
                   </div>
                 </div>
 
-                <div className="px-5 pb-5 space-y-4">
+                <div className="overflow-y-auto overscroll-contain px-4 sm:px-5 pb-5 space-y-4">
                   <DialogHeader>
-                    <DialogTitle className="text-xl">{selectedItem.name}</DialogTitle>
+                    <DialogTitle className="text-lg sm:text-xl">{selectedItem.name}</DialogTitle>
                     <DialogDescription className="text-xs leading-relaxed">
                       {selectedItem.description}
                     </DialogDescription>
                   </DialogHeader>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="secondary" className="gap-1">
                       <Clock className="size-3" />
-                      {selectedItem.prepTime}
+                      {selectedItem.prepTime} min
                     </Badge>
                     <Badge variant="outline" className="gap-1 text-warning border-warning/30">
                       <Star className="size-3 fill-current" />
@@ -895,7 +938,7 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
           </DialogContent>
         </Dialog>
 
-        <div className="fixed bottom-28 md:bottom-6 left-4 right-4 max-w-lg mx-auto z-50 flex items-stretch gap-2.5">
+        <div className="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom,0px))] md:bottom-6 left-3 right-3 sm:left-4 sm:right-4 max-w-lg mx-auto z-50 flex flex-col sm:flex-row items-stretch gap-2">
           <AnimatePresence mode="popLayout">
             {orderedItems.length > 0 && (
               <motion.div
@@ -904,16 +947,16 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 10, scale: 0.96 }}
                 transition={FAST_TRANSITION}
-                className="flex-1 flex"
+                className="flex-1 flex min-w-0"
               >
                 <Button
                   onClick={() => router.push(`/customer/${tableId}/billing`)}
-                  className="flex-1 h-14 justify-between px-4 rounded-2xl shadow-lg"
+                  className="flex-1 min-w-0 h-12 sm:h-14 justify-between px-3.5 sm:px-4 rounded-2xl shadow-lg"
                   variant={showBillBanner ? "default" : "secondary"}
                 >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="flex size-9 items-center justify-center rounded-xl bg-primary/15 shrink-0">
-                      {showBillBanner ? <Receipt className="size-5" /> : <Clock className="size-5" />}
+                  <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <div className="flex size-8 sm:size-9 items-center justify-center rounded-xl bg-primary/15 shrink-0">
+                      {showBillBanner ? <Receipt className="size-4 sm:size-5" /> : <Clock className="size-4 sm:size-5" />}
                     </div>
                     <div className="text-left min-w-0">
                       <p className="text-xs font-bold uppercase truncate">
@@ -932,44 +975,46 @@ export default function CustomerMenuPage({ params }: { params: Promise<{ tableId
             )}
           </AnimatePresence>
 
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="outline"
-                size="icon"
-                className="size-14 rounded-2xl bg-card shadow-lg shrink-0"
-                onClick={handleCallWaiter}
-                aria-label="Call waiter"
-              >
-                <UtensilsCrossed className="size-5 text-primary" />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="top">Call waiter</TooltipContent>
-          </Tooltip>
-
-          <AnimatePresence mode="popLayout">
-            {cartItemCount > 0 && (
-              <motion.div
-                key="view-order-cta"
-                initial={{ opacity: 0, y: 10, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 10, scale: 0.96 }}
-                transition={FAST_TRANSITION}
-                className="flex-1 flex"
-              >
+          <div className="flex items-stretch gap-2 min-w-0 flex-1">
+            <Tooltip>
+              <TooltipTrigger asChild>
                 <Button
-                  size="lg"
-                  className="flex-1 h-14 rounded-2xl shadow-lg gap-2"
-                  onClick={() => setCartOpen(true)}
+                  variant="outline"
+                  size="icon"
+                  className="size-12 sm:size-14 rounded-2xl bg-card shadow-lg shrink-0"
+                  onClick={handleCallWaiter}
+                  aria-label="Call waiter"
                 >
-                  <ShoppingCart className="size-5" />
-                  <span>
-                    View Order ({cartItemCount}) · KSh {cartTotal.toLocaleString()}
-                  </span>
+                  <UtensilsCrossed className="size-5 text-primary" />
                 </Button>
-              </motion.div>
-            )}
-          </AnimatePresence>
+              </TooltipTrigger>
+              <TooltipContent side="top">Call waiter</TooltipContent>
+            </Tooltip>
+
+            <AnimatePresence mode="popLayout">
+              {cartItemCount > 0 && (
+                <motion.div
+                  key="view-order-cta"
+                  initial={{ opacity: 0, y: 10, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 10, scale: 0.96 }}
+                  transition={FAST_TRANSITION}
+                  className="flex-1 flex min-w-0"
+                >
+                  <Button
+                    size="lg"
+                    className="flex-1 min-w-0 h-12 sm:h-14 px-3.5 sm:px-5 rounded-2xl shadow-lg gap-2 text-xs sm:text-sm"
+                    onClick={() => setCartOpen(true)}
+                  >
+                    <ShoppingCart className="size-4 sm:size-5 shrink-0" />
+                    <span className="truncate">
+                      View Order ({cartItemCount}) · KSh {cartTotal.toLocaleString()}
+                    </span>
+                  </Button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </TooltipProvider>
